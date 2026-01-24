@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.venv/
+venv/
+ENV/
+env/
+
+# UV local
+.venv/
+uv.lock
+.python-version
+
+# Airflow runtime
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/webserver_config.py
+airflow/*.log
+airflow/*.pid
+
+# Git
+.git/
+.gitignore
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Docker (não precisa dentro da imagem)
+docker-compose.yaml
+docker-compose.yml
+airflow.compose.oficial.yaml
+*.dockerfile
+
+# Env files
+.env
+.env.*
+
+# Docs
+README.md
+*.md
+docs/
+
+# Testes locais
+# main.py              # ← Se for só pra teste local
+tests/
+*_test.py
+
+# Dados
+*.csv
+*.parquet
+*.db
+*.duckdb
+data/
+
+# Postgres configs (vão por volume, não por build)
+docker/postgres/
+
+# Python project files (só pra dev local)
+pyproject.toml
+uv.lock
+poetry.lock

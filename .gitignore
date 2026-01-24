@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Airflow runtime
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/*.pid
+airflow/standalone_admin_password.txt
+
+# Environment
+.env
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# UV
+uv.lock
+
+# Docker volumes
+postgres-db/
+
+# Dados temporários
+*.csv
+*.parquet
+data/

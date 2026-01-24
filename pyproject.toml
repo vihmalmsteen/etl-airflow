@@ -1,0 +1,17 @@
+[project]
+name = "airflow-bootcamp"
+version = "1.0.0"
+description = "Setup para data engeneering com airflow"
+readme = "README.md"
+requires-python = ">=3.11"
+# dependências locais para desenvolvimento de DAGs
+dependencies = [
+    "apache-airflow==2.8.1",
+    "apache-airflow-providers-mysql==5.5.1",
+    "apache-airflow-providers-postgres==5.10.0",
+    "duckdb>=1.4.3",
+    "mysql-connector-python==8.0.29",
+    "openpyxl>=3.1.5",
+    "pandas>=2.1.4",
+]
+# dependências python do airflow para executá-las no requirements.txt
