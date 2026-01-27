@@ -269,7 +269,7 @@ services:
           echo -e "\033[1;33mWARNING!!!: AIRFLOW_UID not set!\e[0m"
           echo "If you are on Linux, you SHOULD follow the instructions below to set "
           echo "AIRFLOW_UID environment variable, otherwise files will be owned by root."
-          echo "For other operating systems you can get rid of the warning with manually created .env file:"
+          echo "For other operating systems you can get rid of the warning with manually created  file:"
           echo "    See: https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html#setting-the-right-airflow-user"
           echo
         fi
@@ -328,18 +328,19 @@ volumes:
 ## .env
 
 ```txt
-AIRFLOW_IMAGE_NAME="apache/airflow:2.8.1" # apache/airflow:2.8.1-python3.11
-AIRFLOW_UID="50000"
+# database
 POSTGRES_USER="airflow"
 POSTGRES_PASSWORD="airflow"
-POSTGRES_USER="airflow"
 POSTGRES_DB="airflow"
+POSTGRES_HOST_NAME="postgres"
+
+# airflow
+AIRFLOW_IMAGE_NAME="apache/airflow:2.8.1"   # apache/airflow:2.8.1-python3.11
+AIRFLOW_UID="50000"
 _AIRFLOW_WWW_USER_USERNAME="airflow"
 _AIRFLOW_WWW_USER_PASSWORD="airflow"
 AIRFLOW_PROJ_DIR="./airflow"
-
-# Vazio para não instalar nada extra inicialmente (ou instalar via img customizada/Dockerfile com requirements.txt)
-_PIP_ADDITIONAL_REQUIREMENTS=
+_PIP_ADDITIONAL_REQUIREMENTS=""             # Vazio para não instalar nada extra inicialmente (ou instalar via img customizada/Dockerfile com requirements.txt)
 ```
 
 ## NOTAS
