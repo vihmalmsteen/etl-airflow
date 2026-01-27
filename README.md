@@ -43,7 +43,7 @@ etl-airflow/
 ## How to
 
 - DAGs vão em [`./airflow/dags/`](./airflow/dags/). De lá, copiadas para o container do Airflow.
-- Caso alguma DAG utilize alguma dependência/lib python ainda não definida na build das imagens do Airflow, colocar no [requirements.txt](./docker/configs/airflow/requirements.txt) para sererm copiadas/instaladas no [Dockerfile](./docker/configs/airflow/Dockerfile).
+- Caso alguma DAG utilize alguma dependência/lib python ainda não definida na build das imagens do Airflow, colocar no [requirements.txt](./docker/airflow/requirements.txt) para sererm copiadas/instaladas no [Dockerfile](./docker/airflow/Dockerfile).
 
 Depois de colocar as DAGs ou atualizar libs:
 
@@ -187,7 +187,7 @@ x-airflow-common:
   # build: .
   environment:
     &airflow-common-env
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-postgres} # metadados (no serviço do postgres)
     AIRFLOW__CORE__FERNET_KEY: ''
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
@@ -373,7 +373,7 @@ RUN apt-get update \
 USER airflow
 
 # Copiando e instalando dependências python para a img do airflow e plugin
-COPY docker/configs/airflow/requirements.txt /requirements.txt
+COPY docker/airflow/requirements.txt /requirements.txt
 RUN pip install --no-cache-dir -r /requirements.txt \
     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.8.1/constraints-3.11.txt"
 ```
