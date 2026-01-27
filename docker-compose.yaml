@@ -10,7 +10,7 @@ x-airflow-common:
     dockerfile: ./docker/airflow/Dockerfile
   environment:
     &airflow-common-env
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow # metadados (no serviço do postgres)
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-postgres} # metadados (no serviço do postgres)
     AIRFLOW__CORE__FERNET_KEY: ''
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
@@ -27,6 +27,8 @@ x-airflow-common:
     &airflow-common-depends-on
     postgres:
       condition: service_healthy
+  networks:
+    - airflow-net
 
 services:
   postgres:
@@ -71,14 +73,6 @@ services:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.airflow.rule=Host(`airflow.myduckdomainoci.duckdns.org`)"
-      - "traefik.http.routers.airflow.entrypoints=websecure"
-      - "traefik.http.routers.airflow.tls.certresolver=letsencrypt"
-      - "traefik.http.services.airflow.loadbalancer.server.port=8080"
-    networks:
-      - airflow-net
 
   airflow-scheduler:
     <<: *airflow-common
@@ -158,8 +152,6 @@ services:
     user: "0:0"
     volumes:
       - ${AIRFLOW_PROJ_DIR:-.}:/sources
-    networks:
-      - airflow-net
 
 volumes:
   postgres-db:
